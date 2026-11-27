@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code & Coffee – Receipt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .receipt-wrapper {
+      max-width: 600px;
+      margin: 3rem auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    .receipt-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+      border: 1px solid #D9D9D9;
+    }
+
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px dashed #D9D9D9;
+    }
+
+    .receipt-header .check-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .receipt-header h2 {
+      color: #004F98;
+      font-size: 1.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .receipt-info {
+      margin-bottom: 1.5rem;
+    }
+
+    .receipt-info h3 {
+      color: #004F98;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #D9D9D9;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      font-size: 0.92rem;
+    }
+
+    .info-row span:first-child {
+      color: #888;
+      font-weight: 500;
+    }
+
+    .info-row span:last-child {
+      color: #2E2E2E;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .receipt-items h3 {
+      color: #004F98;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #D9D9D9;
+    }
+
+    .receipt-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 0.92rem;
+    }
+
+    .receipt-item-name {
+      color: #2E2E2E;
+      font-weight: 500;
+    }
+
+    .receipt-item-qty {
+      color: #888;
+      font-size: 0.82rem;
+    }
+
+    .receipt-item-price {
+      color: #004F98;
+      font-weight: 600;
+    }
+
+    .receipt-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 0 0;
+      margin-top: 0.5rem;
+      border-top: 2px solid #D9D9D9;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #004F98;
+    }
+
+    .receipt-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .print-btn {
+      flex: 1;
+      padding: 0.9rem;
+      background-color: #004F98;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+
+    .print-btn:hover {
+      background-color: #3A7BC8;
+    }
+
+    .home-btn {
+      flex: 1;
+      padding: 0.9rem;
+      background-color: #F8F9FA;
+      color: #004F98;
+      border: 2px solid #004F98;
+      border-radius: 8px;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.25s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .home-btn:hover {
+      background-color: #004F98;
+      color: #FFFFFF;
+    }
+
+    .order-number-badge {
+      background: #F8F9FA;
+      border: 1px dashed #004F98;
+      border-radius: 8px;
+      text-align: center;
+      padding: 0.8rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      color: #004F98;
+      font-weight: 600;
+    }
+
+    @media print {
+      .navbar, .footer, .receipt-actions { display: none; }
+      .receipt-card { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">☕ Code & Coffee</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menue.html">Menu</a></li>
+        <li><a href="order.html">Order</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- RECEIPT CONTENT -->
+  <div class="receipt-wrapper">
+    <div class="receipt-card">
+
+      <!-- Header -->
+      <div class="receipt-header">
+        <span class="check-icon">✅</span>
+        <h2>Order Confirmed!</h2>
+        <p style="font-size:1.1rem; color:#004F98; font-weight:600; margin-top:0.5rem;">
+          Hello, <span id="receipt-name-top"></span>!
+        </p>
+        <p style="font-size:1rem; color:#2E2E2E; margin-top:0.3rem;">
+          Your order <strong><span id="receipt-ordernumber-top"></span></strong>
+          totalling <strong><span id="receipt-total-top"></span></strong> is confirmed.
+        </p>
+      </div>
+
+      <!-- Order number badge -->
+      <div class="order-number-badge">
+        Order Number: <span id="receipt-order-number">#CC-00000</span>
+        &nbsp;|&nbsp;
+        Date: <span id="receipt-date">—</span>
+      </div>
+
+      <!-- Customer info -->
+      <div class="receipt-info">
+        <h3>👤 Customer Information</h3>
+        <div class="info-row">
+          <span>Name</span>
+          <span id="receipt-name">—</span>
+        </div>
+        <div class="info-row">
+          <span>Phone</span>
+          <span id="receipt-phone">—</span>
+        </div>
+        <div class="info-row">
+          <span>Address</span>
+          <span id="receipt-address">—</span>
+        </div>
+        <div class="info-row">
+          <span>Payment</span>
+          <span id="receipt-payment">—</span>
+        </div>
+        <div class="info-row">
+          <span>Notes</span>
+          <span id="receipt-notes">—</span>
+        </div>
+      </div>
+
+      <!-- Items -->
+      <div class="receipt-items">
+        <h3>🛒 Items Ordered</h3>
+        <div id="receipt-items-list"></div>
+        <div class="receipt-total">
+          <span>Total</span>
+          <span id="receipt-total">$0.00</span>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="receipt-actions">
+        <button class="print-btn" onclick="window.print()">🖨️ Print Receipt</button>
+        <a href="feedback.html" class="home-btn">⭐ Leave Feedback</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 Code & Coffee Café. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+
+    
+    const order = JSON.parse(localStorage.getItem('bluehavenOrder')) || {};
+    const cart  = JSON.parse(localStorage.getItem('bluehavenCart'))  || [];
+
+    
+    document.getElementById('receipt-name').textContent         = order.name        || '—';
+    document.getElementById('receipt-phone').textContent        = order.phone       || '—';
+    document.getElementById('receipt-address').textContent      = order.address     || '—';
+    document.getElementById('receipt-notes').textContent        = order.notes       || 'None';
+    document.getElementById('receipt-order-number').textContent = order.orderNumber || '#CC-00000';
+    document.getElementById('receipt-date').textContent         = order.date        || new Date().toLocaleDateString();
+
+    
+    const paymentLabel = order.payment === 'cash'
+      ? '💵 Cash on Delivery'
+      : '💳 Credit / Debit Card';
+    document.getElementById('receipt-payment').textContent = paymentLabel;
+
+    
+    const itemsList = document.getElementById('receipt-items-list');
+    let total = 0;
+
+    if (cart.length === 0) {
+      itemsList.innerHTML = '<p style="color:#aaa;text-align:center;padding:1rem 0;">No items found.</p>';
+    } else {
+      cart.forEach(item => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+        itemsList.innerHTML += `
+          <div class="receipt-item">
+            <span class="receipt-item-name">
+              ${item.name}
+              <span class="receipt-item-qty"> x${item.quantity}</span>
+            </span>
+            <span class="receipt-item-price">$${subtotal.toFixed(2)}</span>
+          </div>
+        `;
+      });
+    }
+
+    const totalText = '$' + total.toFixed(2);
+
+    document.getElementById('receipt-total').textContent          = totalText;
+    document.getElementById('receipt-total-top').textContent      = totalText;
+    document.getElementById('receipt-name-top').textContent       = order.name        || '—';
+    document.getElementById('receipt-ordernumber-top').textContent = order.orderNumber || '—';
+
+  </script>
+
+</body>
+</html>

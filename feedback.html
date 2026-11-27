@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>☕ Code & Coffee – Feedback</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ✅ Correct path to your shared CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ======================================================
+       NAVBAR — matches all other pages
+  ====================================================== -->
+  <nav class="navbar">
+    <div class="nav-container">
+
+      <a href="index.html" class="nav-logo">☕ Code & Coffee</a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>         <!-- ✅ fixed from home.html -->
+        <li><a href="menue.html">Menu</a></li>
+        <li><a href="order.html">Order</a></li>
+        <li><a href="feedback.html" class="active">Feedback</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+
+  <!-- ======================================================
+       PAGE HEADER
+  ====================================================== -->
+  <header class="feedback-header">
+    <h1>Your Feedback Matters</h1>
+    <p>We'd love to hear your suggestions, complaints, or reviews to improve our services.</p>
+  </header>
+
+
+  <!-- ======================================================
+       FEEDBACK FORM CARD
+  ====================================================== -->
+  <main class="feedback-container">
+    <div class="feedback-card">
+
+      <!-- The Form -->
+      <form id="feedbackForm" onsubmit="submitFeedback(event)">
+
+        <!-- Feedback Type -->
+        <div class="form-group">
+          <label for="feedbackType">Feedback Type <span style="color:#e74c3c;">*</span></label>
+          <select id="feedbackType" required>
+            <option value="" disabled selected>Select an option...</option>
+            <option value="suggestion">Suggestion</option>
+            <option value="complaint">Complaint</option>
+            <option value="review">General Review</option>
+          </select>
+        </div>
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullName">Full Name <span style="color:#e74c3c;">*</span></label>
+          <input
+            type="text"
+            id="fullName"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+
+        <!-- Email or Phone -->
+        <div class="form-group">
+          <label for="contactInfo">Email or Phone Number <span style="color:#e74c3c;">*</span></label>
+          <input
+            type="text"
+            id="contactInfo"
+            placeholder="So we can reach you if needed"
+            required
+          />
+        </div>
+
+        <!-- Star Rating -->
+        <div class="form-group">
+          <label>Rate Your Experience</label>
+          <div class="star-rating">
+            <!-- Stars go right to left so CSS hover trick works correctly -->
+            <span class="star" data-value="5">&#9733;</span>
+            <span class="star" data-value="4">&#9733;</span>
+            <span class="star" data-value="3">&#9733;</span>
+            <span class="star" data-value="2">&#9733;</span>
+            <span class="star" data-value="1">&#9733;</span>
+          </div>
+          <!-- Hidden input stores the rating number -->
+          <input type="hidden" id="ratingValue" value="0" />
+        </div>
+
+        <!-- Message / Details -->
+        <div class="form-group">
+  <label for="messageContent">Details <span style="color:#e74c3c;">*</span></label>
+  <textarea id="messageContent" rows="5" placeholder="Write your feedback details here..." required></textarea>
+</div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit">Submit Feedback</button>
+
+      </form>
+
+
+      <!-- ======================================================
+           SUCCESS MESSAGE (hidden until form is submitted)
+      ====================================================== -->
+      <div id="successMessage" class="success-box hidden">
+
+        <!-- ✅ Fixed: checkmark is INSIDE the div -->
+        <div class="success-icon">✓</div>
+
+        <h3>Submitted Successfully!</h3>
+
+        <p>
+          Thank you, <strong id="resUser"></strong>. We appreciate your time.
+          Your <span id="resType"></span> has been received and will be reviewed shortly.
+        </p>
+
+        <button onclick="resetForm()" class="btn-reset">Submit Another Response</button>
+
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- ======================================================
+       FOOTER
+  ====================================================== -->
+  <footer class="footer">
+    <p>© 2026 Code & Coffee. All rights reserved.</p>
+  </footer>
+
+
+  <!-- ✅ Correct path to your shared JS -->
+  <script src="script.js"></script>
+
+  
+
+</body>
+</html>

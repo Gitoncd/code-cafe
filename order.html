@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>☕ Code & Coffee – Order</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Your shared CSS file -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Order page extra styles -->
+  <style>
+    /* ── Order page layout ── */
+    .order-wrapper {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .order-wrapper {
+        grid-template-columns: 1fr;
+        margin: 1.5rem auto;
+      }
+    }
+
+    /* ── White card panels ── */
+    .order-panel {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+      border: 1px solid #D9D9D9;
+    }
+
+    .order-panel h2 {
+      color: #004F98;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid #F8F9FA;
+    }
+
+    /* ── Form fields ── */
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #2E2E2E;
+    }
+
+    /* Red star for required fields */
+    .required-star {
+      color: #e74c3c;
+      margin-left: 3px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid #D9D9D9;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: 'Poppins', Arial, sans-serif;
+      color: #2E2E2E;
+      background: #F8F9FA;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #004F98;
+      box-shadow: 0 0 0 3px rgba(0,79,152,0.12);
+      background: #FFFFFF;
+    }
+
+    /* Red border on invalid fields */
+    .form-group input.invalid,
+    .form-group select.invalid,
+    .form-group textarea.invalid {
+      border-color: #e74c3c;
+      box-shadow: 0 0 0 3px rgba(231,76,60,0.1);
+    }
+
+    /* Small error message under a field */
+    .error-msg {
+      color: #e74c3c;
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+    .error-msg.show {
+      display: block;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      height: 110px;
+    }
+
+    /* ── Order summary box ── */
+    .summary-box {
+      background: #F8F9FA;
+      border: 1px dashed #D9D9D9;
+      border-radius: 8px;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      min-height: 80px;
+    }
+
+    /* Each item row in the summary */
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #D9D9D9;
+      font-size: 0.92rem;
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+    }
+
+    .summary-item-name {
+      color: #2E2E2E;
+      font-weight: 500;
+    }
+
+    .summary-item-qty {
+      color: #888;
+      font-size: 0.82rem;
+      margin-left: 6px;
+    }
+
+    .summary-item-price {
+      color: #004F98;
+      font-weight: 600;
+    }
+
+    
+    .empty-order-msg {
+      color: #aaa;
+      font-style: italic;
+      text-align: center;
+      padding: 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #004F98;
+      padding-top: 1rem;
+      border-top: 2px solid #D9D9D9;
+      margin-top: 0.5rem;
+    }
+
+    /* ── Confirm button ── */
+    .btn-confirm {
+      width: 100%;
+      background-color: #004F98;
+      color: #FFFFFF;
+      border: none;
+      padding: 1rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-family: 'Poppins', Arial, sans-serif;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.15s;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-confirm:hover {
+      background-color: #3A7BC8;
+    }
+
+    .btn-confirm:active {
+      transform: scale(0.98);
+    }
+
+    /* ── Page header below navbar ── */
+    .order-header {
+      background: linear-gradient(135deg, #004F98, #3A7BC8);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 2.8rem 1rem 2.2rem;
+    }
+
+    .order-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .order-header p {
+      font-size: 0.98rem;
+      opacity: 0.88;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">☕ Code & Coffee</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menue.html">Menu</a></li>
+        <li><a href="order.html" class="active">Order</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+      <!-- Cart icon still works on this page -->
+      <div class="cart-icon" onclick="toggleCart()">
+        🛒 Cart
+        <span class="cart-count" id="cart-count">0</span>
+      </div>
+    </div>
+  </nav>
+
+
+ 
+  <div class="order-header">
+    <h1>Complete Your Order</h1>
+    <p>Fill in your details below and confirm your order.</p>
+  </div>
+
+
+  
+  <div class="order-wrapper">
+
+    
+    <div class="order-panel">
+      <h2>🚚 Delivery Information</h2>
+
+      <form id="orderForm" onsubmit="return false;">
+
+        
+        <div class="form-group">
+          <label for="fullName">
+            Full Name <span class="required-star">*</span>
+          </label>
+          <input
+            type="text"
+            id="fullName"
+            placeholder="Enter your full name"
+          />
+          <p class="error-msg" id="nameError">Please enter your full name.</p>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label for="phone">
+            Phone Number <span class="required-star">*</span>
+          </label>
+          <input
+            type="tel"
+            id="phone"
+            placeholder="e.g. 0791234567"
+          />
+          <p class="error-msg" id="phoneError">Please enter a valid phone number.</p>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group">
+          <label for="address">
+            Delivery Address <span class="required-star">*</span>
+          </label>
+          <input
+            type="text"
+            id="address"
+            placeholder="City, area, street name"
+          />
+          <p class="error-msg" id="addressError">Please enter your delivery address.</p>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="form-group">
+          <label for="paymentMethod">Payment Method</label>
+          <select id="paymentMethod">
+            <option value="cash">💵 Cash on Delivery</option>
+            <option value="card">💳 Credit / Debit Card</option>
+          </select>
+        </div>
+
+        <!-- Order Notes -->
+        <div class="form-group">
+          <label for="orderNotes">Order Notes (optional)</label>
+          <textarea
+            id="orderNotes"
+            placeholder="Any special requests? e.g. extra sugar, no ice..."
+          ></textarea>
+        </div>
+
+      </form>
+    </div>
+
+
+    <!-- ── RIGHT: Order Summary ── -->
+    <div class="order-panel">
+      <h2>🧾 Order Summary</h2>
+
+      <!-- Items from cart -->
+      <div class="summary-box">
+        <div id="orderItemsList">
+          <p class="empty-order-msg">Your cart is empty.</p>
+        </div>
+      </div>
+
+      <!-- Total price -->
+      <div class="total-row">
+        <span>Total</span>
+        <span id="orderTotal">$0.00</span>
+      </div>
+
+      <br/>
+
+      <!-- Confirm button -->
+      <button class="btn-confirm" onclick="validateAndSubmit()">
+        ✅ Confirm Order
+      </button>
+    </div>
+
+  </div>
+
+
+  
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>🛒 Your Cart</h3>
+      <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="empty-cart-msg">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <p class="cart-total">Total: <strong id="cart-total">$0.00</strong></p>
+      <button class="checkout-btn" onclick="goToOrder()">Proceed to Order →</button>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+
+  
+  <footer class="footer">
+    <p>© 2026 Code & Coffee. All rights reserved.</p>
+  </footer>
+
+
+
+  <script src="script.js"></script>
+
+  
+  <script>
+    
+    function loadOrderSummary() {
+      const cart = JSON.parse(localStorage.getItem('bluehavenCart')) || [];
+      const listEl = document.getElementById('orderItemsList');
+      const totalEl = document.getElementById('orderTotal');
+
+      if (cart.length === 0) {
+        listEl.innerHTML = '<p class="empty-order-msg">Your cart is empty. <a href="menue.html" style="color:#004F98;">Go to Menu →</a></p>';
+        totalEl.textContent = '$0.00';
+        return;
+      }
+
+      let html = '';
+      let total = 0;
+
+      cart.forEach(item => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        html += `
+          <div class="summary-item">
+            <span class="summary-item-name">
+              ${item.name}
+              <span class="summary-item-qty">x${item.quantity}</span>
+            </span>
+            <span class="summary-item-price">$${subtotal.toFixed(2)}</span>
+          </div>
+        `;
+      });
+
+      listEl.innerHTML = html;
+      totalEl.textContent = '$' + total.toFixed(2);
+    }
+
+
+    // ======================================================
+    // FORM VALIDATION + SUBMIT
+    // Checks all required fields before going to receipt
+    // ======================================================
+    function validateAndSubmit() {
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone    = document.getElementById('phone').value.trim();
+      const address  = document.getElementById('address').value.trim();
+
+      // Clear previous errors first
+      clearErrors();
+
+      let isValid = true;
+
+      // Check name
+      if (fullName === '') {
+        showError('fullName', 'nameError');
+        isValid = false;
+      }
+
+      // Check phone — must be at least 7 digits
+      if (phone === '' || phone.length < 7) {
+        showError('phone', 'phoneError');
+        isValid = false;
+      }
+
+      // Check address
+      if (address === '') {
+        showError('address', 'addressError');
+        isValid = false;
+      }
+
+      // Check cart is not empty
+      const cart = JSON.parse(localStorage.getItem('bluehavenCart')) || [];
+      if (cart.length === 0) {
+        alert('Your cart is empty! Please add items from the menu first.');
+        return;
+      }
+
+      // If everything is valid, save order info and go to receipt
+      if (isValid) {
+        // Save customer info to localStorage so receipt.html can read it
+        const orderInfo = {
+          name:    fullName,
+          phone:   phone,
+          address: address,
+          payment: document.getElementById('paymentMethod').value,
+          notes:   document.getElementById('orderNotes').value.trim(),
+          // Generate a random order number
+          orderNumber: 'BH-' + Math.floor(Math.random() * 90000 + 10000),
+          // Save the date
+          date: new Date().toLocaleDateString('en-GB', {
+            year: 'numeric', month: 'long', day: 'numeric'
+          })
+        };
+
+        localStorage.setItem('bluehavenOrder', JSON.stringify(orderInfo));
+
+        // Go to receipt page
+        window.location.href = 'receipt.html';
+      }
+    }
+
+
+    // ======================================================
+    // HELPER — show error on a field
+    // ======================================================
+    function showError(inputId, errorId) {
+      document.getElementById(inputId).classList.add('invalid');
+      document.getElementById(errorId).classList.add('show');
+    }
+
+    // ======================================================
+    // HELPER — clear all errors
+    // ======================================================
+    function clearErrors() {
+      const inputs = document.querySelectorAll('.form-group input, .form-group select, .form-group textarea');
+      inputs.forEach(input => input.classList.remove('invalid'));
+
+      const errors = document.querySelectorAll('.error-msg');
+      errors.forEach(err => err.classList.remove('show'));
+    }
+
+
+    // ======================================================
+    // Run on page load
+    // ======================================================
+    loadOrderSummary();
+
+  </script>
+
+</body>
+</html>

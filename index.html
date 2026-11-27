@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>☕ Code & Coffee</title>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">☕ Code & Coffee</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="menue.html">Menu</a></li>
+                <li><a href="order.html">Order</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 Cart
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="menu-header">
+        <h1>Welcome to Code & Coffee</h1>
+    </header>
+
+    <section class="search-section">
+        <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Search for your favourite...">
+        </div>
+    </section>
+
+    <main class="menu-content">
+        <section class="menu-section">
+            <h2 class="section-title">Special This Week</h2>
+            <div class="cards-grid">
+
+                <div class="special-card">
+                    <div class="card-img-wrapper">
+                        <img src="images/p1.jpg.png" alt="Special 1" class="card-img">
+                    </div>
+                </div>
+
+                <div class="special-card">
+                    <div class="card-img-wrapper">
+                        <img src="images/p2.jpg.png" alt="Special 2" class="card-img">
+                    </div>
+                </div>
+
+                <div class="special-card">
+                    <div class="card-img-wrapper">
+                        <img src="images/p3.jpg.png" alt="Special 3" class="card-img">
+                    </div>
+                </div>
+
+                <div class="special-card">
+                    <div class="card-img-wrapper">
+                        <img src="images/p4.jpg.png" alt="Special 4" class="card-img">
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="menue.html" class="view-menu-btn">Shop Now ←</a>
+            </div>
+
+        </section>
+    </main>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <p class="cart-total">Total: <strong id="cart-total">$0.00</strong></p>
+            <button class="checkout-btn" onclick="goToOrder()">Proceed to Order →</button>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+        </div>
+        <div class="footer-social">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p class="footer-copy">© 2026 Code & Coffee. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
